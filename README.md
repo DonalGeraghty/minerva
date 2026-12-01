@@ -5,7 +5,6 @@ Minerva is a personal finance agent and private dashboard built with React and V
 ## Tabs
 
 - **Dashboard (`/`):** a D3 monthly net waterfall, with a six-month default and selectable presets/custom whole-month ranges. The waterfall builds a running net from zero and shows a gold period total. Select a month to replace the chart with its income, spending categories and refunds, ending at the same monthly net. Back to months restores the original waterfall and date range. Month columns support mouse, touch, and keyboard navigation; category bars and totals are informational. It reconciles in exact cents against Janus monthly totals and rejects mixed snapshot/rule versions. Import controls live in Account; data notes, gaps and stale indicators remain visible.
-- **Budget (`/budget`):** One responsive D3 chart with category spending, AI-set limits and remaining amounts. Switch Save more, Balanced or More flexibility instantly; Update with AI assesses the current month and six prior months. Click a bar for recorded merchants, upcoming bills and the reasoning. Plans and selected modes survive tab navigation in the current account session.
 - **Ledger (`/transactions`):** filterable, paginated transaction table (month, type, category, merchant, search, sorting) with the rule that interpreted each row and excluded/review flags.
 - **Rules (`/rules`):** the account-owned finance rule set. Lists, searches and filters rules; adds, edits, enables/disables and deletes them individually (deletes are soft and kept in version history); and imports a rules CSV with a preview step (create/update/unchanged counts, held-for-review and conflicting rows) before an explicit commit. CSV and lossless JSON exports are available, and any previous rule-set version can be restored from the history panel.
 - **Ask (`/ask`):** ask your selected AI provider about the synced ledger. Minerva chooses read-only Janus tools for exact period/category/merchant totals, breakdowns, comparisons and small transaction pages. Janus performs the calculations against one pinned snapshot/rule version. Replies show sources checked alongside provenance (snapshot ID, rule-set version, provider/model, freshness, coverage). Prompts and answers are not stored on the server. The current conversation stays in browser memory during navigation; each answer retains its original provenance.
@@ -58,14 +57,6 @@ and Minerva to http://127.0.0.1:5173, overriding any production API URL in `.env
 Normal `npm run dev` retains the configured API and does not offer the demo button.
 Production builds exclude the demo credentials.
 
-## Budget planning
-
-Budget centres on a single D3 chart and a projected month-end balance. **Update with AI** generates three approaches from the current month and six prior months using your selected provider. Switching **Save more / Balanced / More flexibility** animates the limits and shows a short AI analysis below the projected balance without another AI call. All three paragraphs are generated with the assessment and reflect the evidence available at that update. Click a category for its largest recorded merchants, AI reasoning and reserved bills. Bars share one scale; spending beyond a limit is highlighted. Refunds contribute to the headline balance rather than reducing gross spending bars.
-
-Actuals refresh when you return to the tab; targets stay fixed until reassessment. While assessing, a compact progress message follows backend stages (checking spending, reviewing income/bills, preparing limits, or refining a proposal). Progress survives tab navigation; older JSON-only Janus deployments retain a generic assessment message. Expected bills remain reserved until reassessment, and received forecast income is never counted twice. Existing savings are not added as spending money. Notes, cushion inputs, manual editors, forecast comparison markers and the previous-plan comparison have been removed.
-
-Plans are session-only and clear on refresh/sign-out. The local demo is illustrative and does not call AI. Deploy this frontend before the simplified Janus Budget API, which accepts an empty assessment request. The new frontend also works with the preceding API.
-
 ## Tab session state
 
 Switching tabs preserves the Ask conversation and unfinished question, Dashboard period and category drilldown, Ledger filters/sort/page, Rules filters and unfinished edits/import previews, and the Instructions audience. Ask requests can finish while another tab is open. **New conversation** clears the chat and cancels any pending answer. Reports reload on return so imports and rule changes are reflected without resetting your choices. Rule drafts retain the revision they were originally opened against.
@@ -89,7 +80,7 @@ For local development, point `VITE_JANUS_API_URL` at a Janus instance and provid
 
 ## Frontend code layout
 
-`context/TabSessionContext.jsx` owns account-scoped tab state, pending-request cleanup and scroll restoration. The Ask and Budget request flows live in `hooks/useAskConversation.js` and `hooks/useBudgetPlan.js`. API modules in `services/` handle transport; reusable money formatting and file downloads live in `lib/finance.js` and `lib/download.js`. Page and chart styles live beside their components; `styles.css` contains the shared theme and controls.
+`context/TabSessionContext.jsx` owns account-scoped tab state, pending-request cleanup and scroll restoration. The Ask request flow lives in `hooks/useAskConversation.js`. API modules in `services/` handle transport; reusable money formatting and file downloads live in `lib/finance.js` and `lib/download.js`. Page and chart styles live beside their components; `styles.css` contains the shared theme and controls.
 
 ## Read-only finance agent
 
